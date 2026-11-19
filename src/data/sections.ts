@@ -109,3 +109,11 @@ export const joinContent = {
   values: ["Rigorous quantitative practice", "Clear communication with domain collaborators", "Reproducible work that survives real data", "Generous, cross-institutional collaboration"],
   send: ["Curriculum vitae", "A short research statement", "Academic transcript"]
 } as const;
+
+export const labNews = {
+  label: "Lab news",
+  heading: "Research, on the gallery wall.",
+  body: "Rooshan Ghous's doctoral work on breast cancer survival in Aotearoa became a four-poster art series shown in Algorithm & Aesthetic II at Whitecliffe College, curated by Rob Mills. AI-assisted image generation built from the research questions, with fragments of the study's analysis code printed into each work.",
+  href: "https://www.linkedin.com/posts/whitecliffe-college_algorithm-aesthetic-ii-a-risographic-response-activity-7511567383816224768-4C2s",
+  linkText: "Exhibition at Whitecliffe ↗"
+} as const;
