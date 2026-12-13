@@ -1,4 +1,5 @@
 ---
+import BreastImaging from "./BreastImaging.astro";
 import { homeContent, type Locale } from "../data/site";
 import { joinContent, outcomeClass, researchStreams, teachingContent } from "../data/sections";
 import { getLocalizedPath } from "../lib/routing";
@@ -8,17 +9,17 @@ const c = homeContent;
 ---
 <section class="hero shell-wide">
   <p class="kicker">{c.kicker}</p>
-  <h1>{c.titleBefore} <em>{c.titleAccent}</em> {c.titleAfter}</h1>
+  <h1>{c.titleBefore} <em>{c.titleAccent}</em></h1>
   <div class="hero-lead">
     <div><p>{c.lead}</p></div>
-    <div class="hero-byline"><b>Dr Nicholas Knowlton</b>{c.byline.map((line) => <span>{line}</span>)}</div>
+    <div class="hero-byline"><b><a href={getLocalizedPath(locale, "about")}>Dr Nicholas Knowlton</a></b>{c.byline.map((line) => <span>{line}</span>)}</div>
   </div>
 </section>
 
 <div class="editorial-layout shell-wide">
   <aside class="index-rail">
-    <span class="mono-label">In this issue</span>
-    <a href="#research">01 Research streams</a><a href="#wyldbloom">02 WyldBloom</a><a href="#people">03 People</a><a href="#work">04 Selected work</a><a href="#teaching">05 Teaching</a><a href="#join">06 Join the lab</a>
+    <span class="mono-label">On this page</span>
+    <a href="#research">01 Research streams</a><a href="#translation">02 Clinical translation</a><a href="#people">03 People</a><a href="#work">04 Selected work</a><a href="#teaching">05 Teaching</a><a href="#join">06 Join the lab</a>
     <div class="rail-stats">{c.stats.map((stat) => <div><strong>{stat.value}</strong><a href={stat.href} target="_blank" rel="noreferrer">{stat.label} ↗</a></div>)}</div>
   </aside>
   <div class="issue-content">
@@ -28,9 +29,10 @@ const c = homeContent;
       <a class="text-link" href={getLocalizedPath(locale, "research")}>Read the full research cases →</a>
     </section>
 
-    <section class="issue-section wyld-feature" id="wyldbloom">
-      <header class="section-head"><span>02</span><h2>Research that <em>left the building</em></h2><small>WyldBloom</small></header>
-      <div class="wyld-intro"><img src="/media/wyldbloom-embryo.png" alt="Microscopy image of a developing human embryo" width="256" height="282" loading="lazy"/><div><p class="mono-label cyan">{c.wyldBloom.eyebrow}</p><h3>{c.wyldBloom.title}</h3><p>{c.wyldBloom.body}</p><a class="wyld-button" href={c.wyldBloom.href} target="_blank" rel="noreferrer">Visit WyldBloom ↗</a></div></div>
+    <section class="issue-section wyld-feature" id="translation">
+      <header class="section-head"><span>02</span><h2>Clinical <em>translation</em></h2></header>
+      <BreastImaging />
+      <div class="wyld-intro" id="wyldbloom"><img src="/media/wyldbloom-embryo.png" alt="Microscopy image of a developing human embryo" width="256" height="282" loading="lazy"/><div><p class="mono-label cyan">{c.wyldBloom.eyebrow}</p><h3>{c.wyldBloom.title}</h3><p>{c.wyldBloom.body}</p><a class="wyld-button" href={c.wyldBloom.href} target="_blank" rel="noreferrer">Visit WyldBloom ↗</a></div></div>
       <div class="video-frame">
         <video id="wyld-video" muted loop playsinline preload="metadata" poster="/media/wyldbloom-video-poster.png" aria-label={c.wyldBloom.videoLabel}><source src="/media/wyldbloom-embryo-review.mp4" type="video/mp4" /></video>
         <span>AI-derived morphology · developmental observations</span>
@@ -38,19 +40,19 @@ const c = homeContent;
     </section>
 
     <section class="issue-section" id="people">
-      <header class="section-head"><span>03</span><h2>One cohort, <em>two institutions</em></h2><small>selected people</small></header>
+      <header class="section-head"><span>03</span><h2>Our <em>research group</em></h2><small>selected people</small></header>
       <div class="people-grid">{c.selectedPeople.map((person) => <article class="person-row"><div><b>{person.name}</b><span>{person.role}</span></div><p>“{person.question}”</p></article>)}</div>
       <a class="text-link" href={getLocalizedPath(locale, "students")}>Meet the full cohort →</a>
     </section>
 
     <section class="issue-section" id="work">
       <header class="section-head"><span>04</span><h2>Selected <em>work</em></h2><small>tagged by subject area</small></header>
-      <div class="publication-table">{c.featuredPublications.map((pub) => <a class="publication-row" href={pub.href} target="_blank" rel="noreferrer"><div><b>{pub.title}</b><span>{pub.venue}</span></div><time>{pub.year}</time><div class="tag-list">{pub.outcomes.map((tag) => <span class:list={["outcome-tag", outcomeClass[tag] ?? "tag-teaching"]}>{tag}</span>)}</div></a>)}</div>
+      <div class="publication-table">{c.featuredPublications.map((pub) => <a class="publication-row" href={pub.href} target="_blank" rel="noreferrer"><div><b>{pub.title}</b><span>{pub.venue}</span><span class="paper-link">{pub.href.includes("pubmed.ncbi.nlm.nih.gov") ? "PubMed" : "DOI"} ↗</span></div><time>{pub.year}</time><div class="tag-list">{pub.outcomes.map((tag) => <span class:list={["outcome-tag", outcomeClass[tag] ?? "tag-teaching"]}>{tag}</span>)}</div></a>)}</div>
       <a class="text-link" href={getLocalizedPath(locale, "publications")}>View publications →</a>
     </section>
 
     <section class="issue-section" id="teaching">
-      <header class="section-head"><span>05</span><h2>Teaching that <em>builds</em></h2><small>Massey courses</small></header>
+      <header class="section-head"><span>05</span><h2>Teaching</h2><small>Massey courses</small></header>
       <div class="join-strip-body"><h3>{teachingContent.philosophy}</h3><p>{teachingContent.body}</p></div>
       <div class="course-strip">{teachingContent.courses.map((course, i) => <a href={`${getLocalizedPath(locale, "teaching")}#course-${i + 1}`}><span>{course.code}</span>{course.title}</a>)}</div>
       <a class="text-link" href={getLocalizedPath(locale, "teaching")}>Courses and hosted materials →</a>

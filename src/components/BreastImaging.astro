@@ -1,0 +1,25 @@
+<article class="imaging-feature">
+  <figure>
+    <img src="/media/nci-mammograms.jpg" alt="Two illustrative mammograms, with a rounded mass visible in the image on the right" width="450" height="329" loading="lazy" />
+    <figcaption>Illustrative mammograms from the <a href="https://commons.wikimedia.org/wiki/File:Mammo_breast_cancer.jpg">US National Cancer Institute</a>. Images are independent of the study.</figcaption>
+  </figure>
+  <div>
+    <p class="mono-label">Breast imaging</p>
+    <h3>Who benefits from additional breast imaging?</h3>
+    <p>We evaluated tomosynthesis, ultrasound and MRI in a screening programme for women at higher risk of breast cancer.</p>
+    <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/41578843/">Read the study on PubMed ↗</a>
+  </div>
+</article>
+<style>
+  .imaging-feature { display:grid; grid-template-columns: minmax(230px, 40%) 1fr; gap:32px; align-items:center; margin:28px 0; padding:24px; background:var(--surface); border:1px solid var(--border); }
+  figure { margin:0; }
+  img { width:100%; height:auto; }
+  figcaption { margin-top:10px; font-size:13px; line-height:1.45; color:var(--text-2); }
+  h3 { font:400 clamp(30px,3vw,38px)/1.1 var(--font-display); margin:10px 0; text-wrap:balance; }
+  .imaging-feature p { margin:0; color:var(--text-2); }
+  .imaging-feature .mono-label { color:var(--warm); }
+  @media(max-width:720px) {
+    .imaging-feature { grid-template-columns:1fr; gap:20px; padding:18px; }
+    figure { max-width:450px; }
+  }
+</style>

@@ -13,7 +13,7 @@ export const siteMeta = {
   name: "Knowlton Lab",
   site: "https://knowlton.co.nz",
   emails: ["nknowlton@massey.ac.nz", "n.knowlton@auckland.ac.nz"],
-  description: "Translational statistical science with a clear line of sight to clinical impact.",
+  description: "Statistical methods for clinical decisions.",
   institutions: ["Massey University", "University of Auckland"],
   wyldBloom: "https://wyldbloom.ai",
   socialLinks: [
@@ -38,7 +38,7 @@ export const navigationLabels: Record<PageSlug, string> = {
 const meta = {
   home: ["Knowlton Lab | Dr Nicholas (Nick) Knowlton", "Knowlton Lab, led by Dr Nicholas Knowlton at Massey University and the University of Auckland, develops biostatistics and AI for breast cancer and IVF."],
   about: ["About", "The approach, affiliations, and values behind the Knowlton Lab."],
-  research: ["Research", "Clinical questions, statistical methods, and where the work landed."],
+  research: ["Research", "Clinical questions, statistical methods and outcomes."],
   students: ["People", "Students working across biomedical research, statistical methods, applied AI, and translational science at Massey and Auckland."],
   teaching: ["Teaching", "Practical statistical reasoning for the data students actually encounter."],
   publications: ["Publications", "Recent scholarly outputs."],
@@ -52,11 +52,10 @@ export const pageMeta = Object.fromEntries(
 ) as Record<"home" | PageSlug, Record<Locale, { title: string; description: string; eyebrow: string }>>;
 
 export const homeContent = {
-  kicker: "Massey University & University of Auckland — one integrated cohort",
-  titleBefore: "Statistical methods with a",
-  titleAccent: "line of sight",
-  titleAfter: "to clinical impact.",
-  lead: "Breast cancer risk modelling, endocrine therapy adherence, embryo selection AI, and reproducible research methods — from statistical problem to clinical decision.",
+  kicker: "Massey University & University of Auckland",
+  titleBefore: "Statistical methods for",
+  titleAccent: "clinical decisions.",
+  lead: "We study who benefits from additional breast imaging and which embryo to transfer first in IVF. We use statistical modelling, computer vision and clinical data to develop and validate prediction models.",
   byline: [
     "Senior Lecturer in Statistics",
     "Massey University",

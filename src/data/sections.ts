@@ -55,7 +55,7 @@ export const aboutContent = {
   principles: [
     { title: "Translational first", body: "Frame projects around the decisions, workflows, and deployment constraints encountered in practice." },
     { title: "Interpretability by design", body: "Build methods that collaborators, clinicians, and domain experts can inspect and explain." },
-    { title: "Research that teaches. Teaching that builds.", body: "Treat research, teaching, supervision, and citizenship as mutually reinforcing work." }
+    { title: "Teaching and supervision", body: "Treat research, teaching, supervision, and citizenship as mutually reinforcing work." }
   ],
   affiliations: ["University of Auckland", "Massey University"],
   collaborate: {
