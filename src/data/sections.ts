@@ -96,20 +96,28 @@ export const peopleContent = {
   ]
 } as const;
 
+export const contributorLinks: Record<string, string> = {
+  "Nicholas Knowlton": "/",
+  "Jonathan Marshall": "https://www.massey.ac.nz/search/?q=Jonathan+Marshall",
+  "Jonathan Godfrey": "https://www.massey.ac.nz/search/?q=Jonathan+Godfrey",
+  "Yongshi Deng": "https://www.massey.ac.nz/search/?q=Yongshi+Deng",
+  "Sergio Sclovich": "https://www.massey.ac.nz/search/?q=Sergio+Sclovich"
+};
+
 export const teachingContent = {
   philosophy: "If a method can't survive messy data, it doesn't belong in the toolkit.",
   body: "Students explore regression and collinearity in interactive labs and use visual examples to interpret principal components.",
   courses: [
-    { code: "161.251", title: "Regression Modelling", href: "https://www.massey.ac.nz/study/courses/regression-modelling-161251/", resources: "/161251/", examples: [
+    { code: "161.251", contributors: ["Nicholas Knowlton", "Jonathan Godfrey"], title: "Regression Modelling", href: "https://www.massey.ac.nz/study/courses/regression-modelling-161251/", resources: "/161251/", examples: [
       { label: "Interactive regression labs", href: "/161251/widget/" },
       { label: "Selection, collinearity and shrinkage", href: "/161251/widget/labs/selection-shrinkage.html" }
     ] },
-    { code: "161.762", title: "Multivariate Analysis for Big Data", href: "https://www.massey.ac.nz/study/courses/multivariate-analysis-for-big-data-161762/", resources: "/161762/", examples: [
+    { code: "161.762", contributors: ["Yongshi Deng", "Sergio Sclovich", "Nicholas Knowlton"], title: "Multivariate Analysis for Big Data", href: "https://www.massey.ac.nz/study/courses/multivariate-analysis-for-big-data-161762/", resources: "/161762/", examples: [
       { label: "Visualising principal components", href: "/161762/slides/lecture4/" }
     ] },
-    { code: "161.777", title: "Practical Data Mining", href: "https://www.massey.ac.nz/study/courses/practical-data-mining-161777/", resources: "/161324/" },
-    { code: "161.101", title: "Statistics", href: "https://www.massey.ac.nz/study/courses/", resources: null },
-    { code: "297.101", title: "Statistical Data Science", href: "https://www.massey.ac.nz/study/courses/statistical-data-science-297101/", resources: "/297101/" }
+    { code: "161.777", contributors: ["Nicholas Knowlton", "Jonathan Marshall", "Jonathan Godfrey"], title: "Practical Data Mining", href: "https://www.massey.ac.nz/study/courses/practical-data-mining-161777/", resources: "/161324/" },
+    { code: "161.101", contributors: ["Sergio Sclovich", "Yongshi Deng"], title: "Statistics", href: "https://www.massey.ac.nz/study/courses/", resources: null },
+    { code: "297.101", contributors: ["Nicholas Knowlton", "Jonathan Marshall", "Jonathan Godfrey"], title: "Statistical Data Science", href: "https://www.massey.ac.nz/study/courses/statistical-data-science-297101/", resources: "/297101/" }
   ]
 } as const;
 

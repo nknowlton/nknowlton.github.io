@@ -48,3 +48,7 @@
 .course-examples { margin: 16px 0 0; padding: 0; list-style: none; }
 .course-examples a { display: inline-block; padding: 5px 0; font-size: 15px; text-underline-offset: 4px; text-decoration-color: var(--rule); }
 .course-examples a:hover { color: var(--warm); }
+
+.material-credit { margin: 0 0 14px; font-size: 15px; color: var(--text-2); }
+.material-credit a, .teaching-lead a { text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.material-credit a:hover, .teaching-lead a:hover { color: var(--warm); }
