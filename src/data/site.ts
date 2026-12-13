@@ -38,7 +38,7 @@ export const navigationLabels: Record<PageSlug, string> = {
 const meta = {
   home: ["Knowlton Lab | Dr Nicholas (Nick) Knowlton", "Knowlton Lab, led by Dr Nicholas Knowlton at Massey University and the University of Auckland, develops biostatistics and AI for breast cancer and IVF."],
   about: ["About", "The approach, affiliations, and values behind the Knowlton Lab."],
-  research: ["Research", "Clinical questions, statistical methods and outcomes."],
+  research: ["Research", "Research in breast cancer, reproductive medicine, agricultural AI and clinical model validation."],
   students: ["People", "Students working across biomedical research, statistical methods, applied AI, and translational science at Massey and Auckland."],
   teaching: ["Teaching", "Practical statistical reasoning for the data students actually encounter."],
   publications: ["Publications", "Recent scholarly outputs."],
@@ -55,7 +55,8 @@ export const homeContent = {
   kicker: "Massey University & University of Auckland",
   titleBefore: "Statistical methods for",
   titleAccent: "clinical decisions.",
-  lead: "We study who benefits from additional breast imaging and which embryo to transfer first in IVF. We use statistical modelling, computer vision and clinical data to develop and validate prediction models.",
+  lead: "Which women benefit from additional breast imaging? Which embryo should be transferred first?",
+  methods: "We develop and validate statistical and machine learning methods to address these questions, combining clinical epidemiology, medical imaging and computer vision.",
   byline: [
     "Senior Lecturer in Statistics",
     "Massey University",

@@ -11,7 +11,7 @@ const c = homeContent;
   <p class="kicker">{c.kicker}</p>
   <h1>{c.titleBefore} <em>{c.titleAccent}</em></h1>
   <div class="hero-lead">
-    <div><p>{c.lead}</p></div>
+    <div><p>{c.lead}</p><p>{c.methods}</p></div>
     <div class="hero-byline"><b><a href={getLocalizedPath(locale, "about")}>Dr Nicholas Knowlton</a></b>{c.byline.map((line) => <span>{line}</span>)}</div>
   </div>
 </section>
@@ -25,7 +25,10 @@ const c = homeContent;
   <div class="issue-content">
     <section class="issue-section" id="research">
       <header class="section-head"><span>01</span><h2>What the lab is <em>working on</em></h2><small>active streams</small></header>
-      {researchStreams.map((stream) => <article class="stream-row"><b>{stream.area}</b><div><h3>{stream.question}</h3><p>{stream.summary}</p></div><div class="tag-list">{stream.outcomes.map((tag) => <span class:list={["outcome-tag", outcomeClass[tag] ?? "tag-teaching"]}>{tag}</span>)}</div></article>)}
+      {researchStreams.map((stream) => <article class="stream-row"><b>{stream.area}</b><div>
+        {"question" in stream && <h3><a href={getLocalizedPath(locale, "research") + "#" + stream.id}>{stream.question}</a></h3>}
+        <p>{stream.summary}</p>
+      </div>{"outcomes" in stream && <div class="tag-list">{stream.outcomes.map((tag) => <span class:list={["outcome-tag", outcomeClass[tag] ?? "tag-teaching"]}>{tag}</span>)}</div>}</article>)}
       <a class="text-link" href={getLocalizedPath(locale, "research")}>Read the full research cases →</a>
     </section>
 
@@ -55,7 +58,7 @@ const c = homeContent;
       <header class="section-head"><span>05</span><h2>Teaching</h2><small>Massey courses</small></header>
       <div class="join-strip-body"><h3>{teachingContent.philosophy}</h3><p>{teachingContent.body}</p></div>
       <div class="course-strip">{teachingContent.courses.map((course, i) => <a href={`${getLocalizedPath(locale, "teaching")}#course-${i + 1}`}><span>{course.code}</span>{course.title}</a>)}</div>
-      <a class="text-link" href={getLocalizedPath(locale, "teaching")}>Courses and hosted materials →</a>
+      <a class="text-link" href={getLocalizedPath(locale, "teaching")}>Courses and interactive labs →</a>
     </section>
 
     <section class="issue-section join-strip" id="join"><header class="section-head"><span>06</span><h2>Join the <em>lab</em></h2></header><div><h3>PhD and MSc students work across Massey and Auckland as one cohort.</h3><p>{joinContent.availability}</p><a class="primary-button" href={getLocalizedPath(locale, "join")}>Next intake: 2028 →</a><p class="collab-line">Clinicians, laboratories, industry and funders: <a href={`${getLocalizedPath(locale, "about")}#collaborate`}>work with the lab →</a></p></div></section>

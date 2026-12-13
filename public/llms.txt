@@ -5,7 +5,7 @@
 ## Research and lab
 - [Home](https://knowlton.co.nz/): Overview of Knowlton Lab.
 - [About](https://knowlton.co.nz/about/): Approach and affiliations.
-- [Research](https://knowlton.co.nz/research/): Breast cancer, reproductive AI and reproducibility.
+- [Research](https://knowlton.co.nz/research/): Breast cancer epidemiology and imaging, reproductive medicine, agricultural AI and clinical model validation.
 - [People](https://knowlton.co.nz/students/): Students and research areas.
 - [Publications](https://knowlton.co.nz/publications/): Selected publications.
 - [Join](https://knowlton.co.nz/join/): Intake and contact information.

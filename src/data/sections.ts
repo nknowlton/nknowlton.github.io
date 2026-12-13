@@ -1,42 +1,48 @@
 export const outcomeClass: Record<string, string> = {
   patent: "tag-patent", policy: "tag-policy", product: "tag-product",
   guideline: "tag-guideline", teaching: "tag-teaching", cohort: "tag-teaching",
-  "open-source": "tag-teaching", epidemiology: "tag-guideline",
+  validation: "tag-guideline", epidemiology: "tag-guideline",
   ml: "tag-policy", research: "tag-teaching"
 };
 
 export const researchStreams = [
   {
-    area: "Breast cancer", question: "Can a risk model survive messy screening data?",
-    summary: "Multi-modality imaging evaluation, nationwide HER2-Low cohort analysis, breast density AI, and Wāhine Māori health equity.",
-    problem: "Screening data combine different modalities, referral patterns, clinical contexts, and population-level inequities.",
-    method: "Risk modelling, population cohort analysis, explainable imaging AI, and deployment-aware validation.",
-    landed: "Led the analysis for the 30,000 Voices national breast cancer report, which shaped ~half of NZ's national breast cancer KPIs.",
-    outcomes: ["policy", "product", "guideline"]
+    id: "breast-cancer",
+    area: "Breast cancer epidemiology and imaging",
+    question: "How do breast cancer detection and outcomes vary across Aotearoa New Zealand?",
+    summary: "We study screening, breast density and survival, including differences in care and outcomes for wāhine Māori.",
+    problem: "Women who receive additional imaging often have a higher underlying risk of breast cancer. This complicates comparisons between screening methods.",
+    method: "We evaluate imaging in screening cohorts and use national registry data to study how prognosis varies by tumour subtype and time since diagnosis.",
+    detail: "Nick led the analysis for the national 30,000 Voices report. The group has also published studies of multimodal screening and HER2-low breast cancer in New Zealand.",
+    heading: "Outcomes",
+    outcomes: ["epidemiology", "policy"]
   },
   {
-    area: "Reproductive AI", question: "Can machine learning rank embryos better than an embryologist?",
-    summary: "Morphokinetic stage detection, embryo annotation and segmentation, and cohort-relative ranking behind WyldBloom's clinic tools.",
-    problem: "Embryo assessment is information-rich, time-sensitive, and difficult to make consistently measurable.",
-    method: "Computer vision turns time-lapse imagery into traceable morphology, timing, expansion, and transition measurements.",
-    landed: "Patent-pending WyldBloom decision-support tools, international validation, and clinic-pilot workflows.",
-    outcomes: ["patent", "product"]
+    id: "reproductive-ai",
+    area: "Reproductive medicine and embryology",
+    question: "Can time-lapse imaging help embryologists decide which embryo to transfer first?",
+    summary: "We study embryo development, compare embryos from the same IVF cycle and evaluate ways to automate laboratory reporting.",
+    problem: "Embryologists choose among embryos from the same cycle. Outcomes are usually unknown for embryos that were never transferred.",
+    method: "We use computer vision to measure the timing of developmental stages and study how these measurements inform the ranking of embryos within a cycle.",
+    detail: "We published a model for identifying stages of embryo development. WyldBloom is piloting decision support and laboratory automation in fertility clinics. Whether these tools reduce transfers or save staff time requires separate evaluation.",
+    heading: "Outcomes",
+    outcomes: ["ml", "product"]
   },
   {
-    area: "Fertility practice impact", question: "Can AI and automation reduce IVF transfer burden and reclaim embryologist time?",
-    summary: "Cohort-relative embryo ranking and lab automation tools now running in NZ fertility clinics.",
-    problem: "Embryo selection is subjective, time-pressured, and burdened by manual paperwork that scales poorly across clinics.",
-    method: "Patent-pending cohort-relative embryo ranking on a 45K-embryo, hardware-agnostic dataset, plus lab automation reducing transfers and administrative load.",
-    landed: "Patent-pending embryo ranking and lab automation tools now running in NZ fertility clinics, reducing transfers and reclaiming embryologist time.",
-    outcomes: ["patent", "product"]
+    id: "agricultural-ai",
+    area: "Agricultural AI and animal fertility",
+    summary: "We study how artificial intelligence can support fertility assessment in livestock."
   },
   {
-    area: "Reproducibility", question: "Can a method be trusted if no one can reproduce it?",
-    summary: "Open tools and workflows that make translational research auditable from raw data to published conclusion.",
-    problem: "Biomedical results lose value when the path from data to conclusion cannot be inspected or repeated.",
-    method: "Reproducible workflows, transparent validation, interactive statistics tools, and explicit assumptions.",
-    landed: "Open-source practice and teaching resources for PCA, collinearity, regression, and applied research.",
-    outcomes: ["teaching", "open-source"]
+    id: "statistical-methodology",
+    area: "Clinical model validation",
+    question: "How can we validate a model when only some outcomes are known?",
+    summary: "We study how incomplete outcome labels and verification bias affect estimates of model performance in breast imaging and IVF.",
+    problem: "In breast imaging, the decision to biopsy depends in part on how suspicious a finding looks. If only biopsied findings have a definitive diagnosis, evaluating a model on those cases alone can introduce verification bias.",
+    method: "We examine how clinicians select cases for follow-up and use sensitivity analyses to assess how assumptions about unobserved outcomes affect estimates of discrimination and calibration.",
+    heading: "IVF application",
+    detail: "In IVF, we observe transfer outcomes only for embryos selected for transfer. We study what those outcomes can tell us about how well a model ranks all embryos from the same cycle.",
+    outcomes: ["validation", "research"]
   }
 ] as const;
 
@@ -92,10 +98,15 @@ export const peopleContent = {
 
 export const teachingContent = {
   philosophy: "If a method can't survive messy data, it doesn't belong in the toolkit.",
-  body: "Courses centre practical statistical reasoning, reproducible workflows, and the problem setups students will encounter outside coursework.",
+  body: "Students explore regression and collinearity in interactive labs and use visual examples to interpret principal components.",
   courses: [
-    { code: "161.251", title: "Regression Modelling", href: "https://www.massey.ac.nz/study/courses/regression-modelling-161251/", resources: "/161251/" },
-    { code: "161.762", title: "Multivariate Analysis for Big Data", href: "https://www.massey.ac.nz/study/courses/multivariate-analysis-for-big-data-161762/", resources: "/161762/" },
+    { code: "161.251", title: "Regression Modelling", href: "https://www.massey.ac.nz/study/courses/regression-modelling-161251/", resources: "/161251/", examples: [
+      { label: "Interactive regression labs", href: "/161251/widget/" },
+      { label: "Selection, collinearity and shrinkage", href: "/161251/widget/labs/selection-shrinkage.html" }
+    ] },
+    { code: "161.762", title: "Multivariate Analysis for Big Data", href: "https://www.massey.ac.nz/study/courses/multivariate-analysis-for-big-data-161762/", resources: "/161762/", examples: [
+      { label: "Visualising principal components", href: "/161762/slides/lecture4/" }
+    ] },
     { code: "161.777", title: "Practical Data Mining", href: "https://www.massey.ac.nz/study/courses/practical-data-mining-161777/", resources: "/161324/" },
     { code: "161.101", title: "Statistics", href: "https://www.massey.ac.nz/study/courses/", resources: null },
     { code: "297.101", title: "Statistical Data Science", href: "https://www.massey.ac.nz/study/courses/statistical-data-science-297101/", resources: "/297101/" }
